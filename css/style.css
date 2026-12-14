@@ -7413,3 +7413,297 @@ iframe {
   line-height: 1;
   color: #fff;
 }
+
+/* Mobile polish copied from the B.A. Digital Governance LP (reference) */
+/* ==========================================================================
+   MOBILE POLISH (<=767px) — mobile is the client's first priority.
+   Kept last so it wins over the earlier stacked overrides.
+   ========================================================================== */
+@media screen and (max-width: 767px) {
+  /* Why Choose This Programme: stop the next slide peeking at the right edge,
+     and drop the reserved 2-line title height that left gaps under 1-line titles */
+  .skills-carousel-viewport {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .skills-slide,
+  .skills-slide--three,
+  .skills-slide--pair {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+
+  .skill-card-title {
+    min-height: 0 !important;
+  }
+
+  /* Tuition table: one compact card per instalment
+     (fee name on top, amount + due date side by side) */
+  .tuition-table tbody tr {
+    display: grid !important;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr) !important;
+    column-gap: 14px !important;
+    padding: 12px 14px !important;
+    margin-bottom: 10px !important;
+  }
+
+  .tuition-table td {
+    border-bottom: none !important;
+    padding: 6px 0 0 !important;
+  }
+
+  .tuition-table td:first-child {
+    grid-column: 1 / -1 !important;
+    padding: 0 0 8px !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.22) !important;
+    font-size: 1rem !important;
+    font-weight: 700 !important;
+  }
+
+  .tuition-table td:first-child::before {
+    display: none !important;
+  }
+
+  .tuition-table tbody tr.total td:last-child {
+    display: none !important;
+  }
+
+  .tuition-table tbody tr.total td:nth-child(2) {
+    grid-column: 1 / -1 !important;
+  }
+
+  /* How Does ... Stand Apart: icon-left list cards instead of tall centred cards */
+  .why-choose-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  .why-choose-card {
+    display: grid !important;
+    grid-template-columns: 56px minmax(0, 1fr) !important;
+    column-gap: 14px !important;
+    row-gap: 4px !important;
+    align-items: start !important;
+    text-align: left !important;
+    padding: 16px !important;
+  }
+
+  .why-choose-card-icon {
+    grid-row: 1 / span 2 !important;
+    width: 56px !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+  }
+
+  .why-choose-icon-svg {
+    width: 28px !important;
+    height: 28px !important;
+    padding: 14px !important;
+  }
+
+  .why-choose-card-title {
+    justify-content: flex-start !important;
+    text-align: left !important;
+    margin: 2px 0 0 !important;
+    font-size: 0.98rem !important;
+  }
+
+  .why-choose-card-text {
+    text-align: left !important;
+    margin: 0 !important;
+    font-size: 0.88rem !important;
+    line-height: 1.5 !important;
+  }
+
+  /* Who Is This Programme For: room for the floating icon so it no longer
+     sits on the card above */
+  .programme-for-grid {
+    row-gap: 48px !important;
+    padding-top: 36px !important;
+  }
+
+  /* Career Opportunities: restore the space between the two words,
+     and a 2-column grid instead of 11 full-width cards */
+  .career-pathways-title br {
+    display: inline !important;
+  }
+
+  .career-pathways-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  .career-pathway-card {
+    padding: 14px 12px !important;
+    border-radius: 14px !important;
+  }
+
+  .career-pathway-icon img {
+    height: 40px !important;
+    max-width: 52px !important;
+  }
+
+  .career-pathway-card-title {
+    font-size: 0.8rem !important;
+    line-height: 1.35 !important;
+    margin-top: 8px !important;
+  }
+
+  /* FAQ: keep long questions clear of the chevron */
+  .faq-section .accordion-button {
+    padding-right: 46px !important;
+  }
+}
+
+/* Mobile content order for every section: Heading -> Image -> Description -> CTA */
+@media screen and (max-width: 767px) {
+  /* Hero (exception): Heading -> Description -> CTA, then the image sitting
+     directly on top of the enquiry form with no gap */
+  .hero-section .hero-left {
+    display: contents !important;
+  }
+
+  .hero-section .hero-title {
+    order: 1 !important;
+    text-align: center !important;
+  }
+
+  .hero-section .hero-title-rule {
+    order: 2 !important;
+  }
+
+  .hero-section .hero-subtitle {
+    order: 3 !important;
+    text-align: center !important;
+    margin-top: 0 !important;
+  }
+
+  .hero-section .hero-npf-trigger,
+  .hero-section .btn-apply-now {
+    order: 4 !important;
+  }
+
+  .hero-section .btn-apply-now {
+    margin-top: 0.25rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+
+  .hero-section .hero-center {
+    order: 5 !important;
+    justify-content: center !important;
+    align-items: flex-end !important;
+    margin-bottom: -14px !important; /* cancels .hero-main gap: image touches the form */
+    margin-top: -40px !important; /* the PNG has ~12% transparent space above the head */
+    position: relative !important;
+    z-index: 1 !important;
+    line-height: 0 !important;
+  }
+
+  .hero-section .hero-student-stack {
+    align-items: flex-end !important;
+    line-height: 0 !important;
+  }
+
+  .hero-section .hero-student-img {
+    display: block !important;
+    max-height: 300px !important;
+    height: auto !important;
+    margin: 0 auto !important;
+    vertical-align: bottom !important;
+  }
+
+  .hero-section .hero-right {
+    order: 6 !important;
+    margin-top: 0 !important;
+  }
+
+  .hero-section .hero-enquiry-card {
+    border-top-left-radius: 1.25rem !important;
+    border-top-right-radius: 1.25rem !important;
+  }
+
+  /* Recognitions: exactly one full card per screen */
+  .recognition-section .recognition-grid {
+    position: relative !important;
+    gap: 0 !important;
+    padding: 0 0 4px !important;
+    scroll-padding-inline: 0 !important;
+    scroll-snap-type: x mandatory !important;
+  }
+
+  .recognition-section .recognition-grid .rec-card,
+  .recognition-section .recognition-grid .rec-card-small,
+  .recognition-section .recognition-grid .rec-card-main {
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    padding: 0 !important;
+    background: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    scroll-snap-align: center !important;
+    justify-content: center !important;
+  }
+
+  .recognition-section .recognition-grid .rec-card img {
+    width: min(78vw, 300px) !important;
+    max-width: min(78vw, 300px) !important;
+    height: auto !important;
+    max-height: none !important;
+    border-radius: 22px !important;
+    border: 2px solid #fff !important;
+    box-shadow: 0 8px 22px rgba(26, 35, 126, 0.22) !important;
+    background: linear-gradient(180deg, #8e43d6 0%, #400f6f 48%, #051988cc 100%) !important;
+  }
+
+  /* Course Structure */
+  .know-more-inner {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 16px !important;
+  }
+
+  .know-more-content {
+    display: contents !important;
+  }
+
+  .know-more-title { order: 1 !important; margin: 0 !important; }
+  .know-more-media { order: 2 !important; }
+  .know-more-lead  { order: 3 !important; margin: 0 !important; }
+  .know-more-text  { order: 4 !important; margin: 0 !important; }
+  .know-more-cta   { order: 5 !important; }
+}
+
+/* Why Choose This Programme carousel (all screen sizes): the side padding lived
+   on the clipping viewport, so the next slide showed through it. Move it inside
+   each slide so only the current slide is ever visible. */
+.skills-section .skills-carousel-viewport {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.skills-section .skills-slide {
+  padding-left: 18px !important;
+  padding-right: 18px !important;
+}
+
+@media screen and (max-width: 767px) {
+  .skills-section .skills-slide {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+}
+
+/* This page's hero also has a description line: keep it under the tagline
+   (the reference page has none, so its order rules leave it unplaced) */
+@media screen and (max-width: 767px) {
+  .hero-section .hero-description {
+    order: 3 !important;
+    text-align: center !important;
+    margin-top: 0 !important;
+  }
+}
