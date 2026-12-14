@@ -250,3 +250,54 @@
     initHeroApply();
   });
 })();
+
+/* Who Is This Programme For?: pagination dots for the mobile slider */
+(function () {
+  function initProgrammeForDots() {
+    var grid = document.querySelector('.programme-for-grid');
+    if (!grid || document.querySelector('.programme-for-dots')) return;
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('.programme-for-card'));
+    if (cards.length < 2) return;
+
+    var dots = document.createElement('div');
+    dots.className = 'programme-for-dots';
+    dots.setAttribute('role', 'tablist');
+    dots.setAttribute('aria-label', 'Programme audience slides');
+    cards.forEach(function (card, i) {
+      var dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'programme-for-dot' + (i === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', 'Show card ' + (i + 1));
+      dot.addEventListener('click', function () {
+        grid.scrollTo({ left: card.offsetLeft - grid.offsetLeft - parseFloat(getComputedStyle(grid).paddingLeft || 0), behavior: 'smooth' });
+      });
+      dots.appendChild(dot);
+    });
+    grid.parentNode.insertBefore(dots, grid.nextSibling);
+
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var center = grid.scrollLeft + grid.clientWidth / 2;
+      var best = 0, bestDist = Infinity;
+      cards.forEach(function (card, i) {
+        var mid = card.offsetLeft - grid.offsetLeft + card.offsetWidth / 2;
+        var d = Math.abs(mid - center);
+        if (d < bestDist) { bestDist = d; best = i; }
+      });
+      Array.prototype.forEach.call(dots.children, function (dot, i) {
+        dot.classList.toggle('active', i === best);
+      });
+    }
+    grid.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+    }, { passive: true });
+    window.addEventListener('resize', update);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initProgrammeForDots);
+  } else {
+    initProgrammeForDots();
+  }
+})();

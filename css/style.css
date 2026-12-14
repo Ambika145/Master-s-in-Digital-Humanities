@@ -7707,3 +7707,146 @@ iframe {
     margin-top: 0 !important;
   }
 }
+
+/* ==========================================================================
+   Feedback 14-12: faculty circles, Career title on one line,
+   "Who Is This Programme For?" slider with pagination (mobile)
+   ========================================================================== */
+
+/* Meet Our Expert Faculty: round photo with gradient ring (same as other LPs) */
+.faculty-section .faculty-photo-frame,
+.faculty-section .faculty-member:only-child .faculty-photo-frame {
+  width: min(180px, 100%) !important;
+  max-width: 180px !important;
+  height: auto !important;
+  aspect-ratio: 1 !important;
+  margin: 0 auto 16px !important;
+  padding: 6px !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  border-radius: 50% !important;
+  background: linear-gradient(165deg, #26c6da 0%, #7b1fa2 100%) !important;
+  box-shadow: 0 8px 22px rgba(46, 26, 139, 0.18) !important;
+  line-height: 0 !important;
+  display: block !important;
+}
+
+.faculty-section .faculty-photo,
+.faculty-section .faculty-member:only-child .faculty-photo {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+  border-radius: 50% !important;
+  background: linear-gradient(180deg, #d9f3f7 0%, #e8e0f5 100%) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35) !important;
+}
+
+.programme-for-dots {
+  display: none;
+}
+
+@media screen and (max-width: 767px) {
+  .faculty-section .faculty-photo-frame,
+  .faculty-section .faculty-member:only-child .faculty-photo-frame {
+    width: min(160px, 48vw) !important;
+    max-width: 160px !important;
+  }
+
+  .faculty-section .faculty-arrow {
+    top: 80px !important;
+  }
+
+  /* Career heading on a single line */
+  .career-pathways-title br {
+    display: none !important;
+  }
+
+  .career-pathways-title {
+    width: 100% !important;
+    max-width: 100% !important;
+    white-space: nowrap !important;
+    text-align: center !important;
+    font-size: clamp(1.3rem, 6.2vw, 1.75rem) !important;
+    line-height: 1.2 !important;
+  }
+
+  /* Who Is This Programme For?: one card per swipe + pagination dots */
+  .programme-for-section .programme-for-grid {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 16px !important;
+    row-gap: 0 !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scroll-snap-type: x mandatory !important;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 40px 2px 10px !important;
+    margin: 0 !important;
+  }
+
+  .programme-for-section .programme-for-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .programme-for-section .programme-for-card {
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    scroll-snap-align: center !important;
+    grid-column: auto !important;
+  }
+
+  .programme-for-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .programme-for-dot {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: rgba(26, 35, 126, 0.28);
+    cursor: pointer;
+    transition: width 0.2s ease, background 0.2s ease;
+  }
+
+  .programme-for-dot.active {
+    width: 26px;
+    border-radius: 999px;
+    background: #1a237e;
+  }
+}
+
+/* Career cards (mobile): close the empty gap between icon and title */
+@media screen and (max-width: 767px) {
+  .career-pathway-card .career-pathway-icon {
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 0 10px !important;
+    line-height: 1 !important;
+  }
+
+  .career-pathway-card .career-pathway-icon i,
+  .career-pathway-card .career-pathway-icon img,
+  .career-pathway-card .career-pathway-icon svg {
+    font-size: 32px !important;
+    line-height: 1 !important;
+    height: auto !important;
+    max-height: 40px !important;
+  }
+
+  .career-pathway-card .career-pathway-card-title {
+    margin-top: 0 !important;
+  }
+}
