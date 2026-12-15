@@ -7850,3 +7850,49 @@ iframe {
     margin-top: 0 !important;
   }
 }
+
+/* Mio chatbot: fill the chat window (overrides the global iframe height: auto) */
+.mio_iframe_id iframe {
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+  display: block;
+  border-radius: inherit;
+}
+
+/* Recognitions and Accreditations: equal-size cards, enlarge on hover */
+@media screen and (min-width: 992px) {
+  .recognition-section .recognition-container {
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+  }
+
+  .recognition-section .recognition-grid {
+    gap: 16px !important;
+    overflow: visible !important;
+  }
+
+  .recognition-section .recognition-grid .rec-card {
+    flex: 1 1 0 !important;
+    height: clamp(270px, 23.5vw, 340px) !important;
+    padding: 12px 10px !important;
+    box-shadow: 0 8px 22px rgba(26, 35, 126, 0.2) !important;
+    transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+  }
+}
+
+@media screen and (min-width: 992px) and (hover: hover) {
+  .recognition-section .recognition-grid .rec-card:hover {
+    transform: scale(1.08) !important;
+    z-index: 5 !important;
+    box-shadow: 0 16px 36px rgba(26, 35, 126, 0.38) !important;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .recognition-section .recognition-grid .rec-card img {
+    height: auto !important;
+    aspect-ratio: 4 / 5 !important;
+    object-fit: contain !important;
+  }
+}
